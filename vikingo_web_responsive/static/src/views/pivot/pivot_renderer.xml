@@ -7,4 +7,12 @@
         </xpath>
     </t>
 
+    <!-- En 19.0 el padding de los encabezados se calcula en el template
+         (antes PivotRenderer.getPadding): se reduce la sangría en mobile -->
+    <t t-inherit="web.PivotHeader.title" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set='padding']" position="attributes">
+            <attribute name="t-value">env.isSmall ? 5 + cell.indent * 5 : 5 + cell.indent * 30</attribute>
+        </xpath>
+    </t>
+
 </templates>

@@ -21,11 +21,4 @@ patch(PivotRenderer.prototype, {
             });
         }
     },
-
-    getPadding(cell) {
-        if (this.env.isSmall) {
-            return 5 + cell.indent * 5;
-        }
-        return super.getPadding(...arguments);
-    },
 });

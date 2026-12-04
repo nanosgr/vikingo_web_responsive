@@ -60,9 +60,12 @@ export class EnterpriseNavBar extends NavBar {
             appSubMenus.classList.toggle("o_hidden", !this.isInApp);
         }
 
-        const breadcrumb = this.navRef.el.querySelector(".o_breadcrumb");
-        if (breadcrumb) {
-            breadcrumb.classList.toggle("o_hidden", !this.isInApp);
+        // En 19.0 los breadcrumbs se muestran dentro de la navbar
+        for (const selector of [".o_breadcrumb", ".o_navbar_breadcrumbs"]) {
+            const breadcrumb = this.navRef.el.querySelector(selector);
+            if (breadcrumb) {
+                breadcrumb.classList.toggle("o_hidden", !this.isInApp);
+            }
         }
     }
 
